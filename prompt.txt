@@ -1,0 +1,191 @@
+1. What is the objective of this project?
+
+Answer:
+The objective of this project is to create a simple 2D graphics editor that allows users to draw basic geometric shapes such as lines, rectangles, triangles, and circles on a console-based canvas using computer graphics algorithms.
+
+2. What programming language is used in this project?
+
+Answer:
+The project is implemented using the C programming language.
+
+3. What is the purpose of the canvas array?
+
+Answer:
+The canvas array is a two-dimensional character array that acts as the drawing area. It stores the characters representing plotted points and empty spaces.
+
+char canvas[HEIGHT][WIDTH];
+4. What are the dimensions of the canvas?
+
+Answer:
+The canvas dimensions are:
+
+Width = 50 characters
+Height = 20 characters
+5. What is the function of clearCanvas()?
+
+Answer:
+The clearCanvas() function initializes the canvas by filling every position with the '-' character, effectively erasing all drawings.
+
+6. What is the purpose of the plot() function?
+
+Answer:
+The plot() function places a '*' character at a specified coordinate on the canvas if the coordinate lies within the canvas boundaries.
+
+7. Which algorithm is used to draw lines?
+
+Answer:
+The program uses Bresenham's Line Drawing Algorithm to draw straight lines efficiently using integer calculations.
+
+8. Why is Bresenham's algorithm preferred?
+
+Answer:
+Bresenham's algorithm is preferred because:
+
+It uses only integer arithmetic.
+It is computationally efficient.
+It produces accurate rasterized lines.
+9. How is a rectangle drawn in this project?
+
+Answer:
+A rectangle is drawn by drawing four lines:
+
+Top edge
+Bottom edge
+Left edge
+Right edge
+
+using the drawLine() function.
+
+10. How is a triangle drawn?
+
+Answer:
+A triangle is drawn by connecting three vertices using three line segments.
+
+drawLine(x1,y1,x2,y2);
+drawLine(x2,y2,x3,y3);
+drawLine(x3,y3,x1,y1);
+11. Which algorithm is used for drawing circles?
+
+Answer:
+The Midpoint Circle Drawing Algorithm is used to draw circles.
+
+12. What is the advantage of the Midpoint Circle Algorithm?
+
+Answer:
+Advantages include:
+
+Fast execution.
+Uses only integer arithmetic.
+Exploits symmetry to reduce computations.
+13. What is meant by symmetry in circle drawing?
+
+Answer:
+A circle is symmetric in eight octants. Therefore, calculating one point allows seven other points to be plotted simultaneously.
+
+14. Why is boundary checking performed in plot()?
+
+Answer:
+Boundary checking prevents accessing invalid array indices and avoids runtime errors.
+
+if(x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT)
+15. What does displayPicture() do?
+
+Answer:
+It prints the entire canvas to the console, showing all the shapes drawn so far.
+
+16. What is raster graphics?
+
+Answer:
+Raster graphics represent images using a grid of pixels. In this project, each character position acts like a pixel.
+
+17. What are the limitations of this project?
+
+Answer:
+
+Fixed canvas size.
+No color support.
+Shapes are not filled.
+No save/load functionality.
+Console-based output only.
+18. How can this project be improved?
+
+Answer:
+Possible improvements include:
+
+Adding colors.
+Filled shapes.
+Dynamic canvas size.
+Shape editing and deletion.
+GUI implementation using graphics libraries.
+19. Why are WIDTH and HEIGHT defined using macros?
+
+Answer:
+Using macros makes the code easier to modify and improves readability.
+
+#define WIDTH 50
+#define HEIGHT 20
+20. What is the time complexity of Bresenham's Line Algorithm?
+
+Answer:
+The time complexity is:
+
+O(max(dx,dy))
+
+where dx and dy are the differences in x and y coordinates.
+
+21. What is the role of the variable err in Bresenham's algorithm?
+
+Answer:
+The err variable stores the decision parameter that determines the next pixel to be selected while drawing the line.
+
+22. What is a menu-driven program?
+
+Answer:
+A menu-driven program provides a list of options to users and performs actions based on the selected option.
+
+23. What happens when the user selects option 5?
+
+Answer:
+The canvas is cleared by calling:
+
+clearCanvas();
+
+and all previously drawn shapes are removed.
+
+24. Why is abs() used in the line drawing function?
+
+Answer:
+abs() calculates the absolute difference between coordinates to determine the line length regardless of direction.
+
+25. What computer graphics concepts are demonstrated in this project?
+
+Answer:
+This project demonstrates:
+
+Pixel plotting
+Raster graphics
+Line generation
+Circle generation
+Geometric shape construction
+Coordinate systems
+Basic computer graphics algorithms
+26. What is the output character used for drawing?
+
+Answer:
+The '*' character is used to represent plotted points, while '-' represents empty space.
+
+27. Why is this project useful for students?
+
+Answer:
+It helps students understand fundamental computer graphics algorithms and how shapes can be rendered using mathematical calculations without relying on external graphics libraries.
+
+28. Explain the overall workflow of the program.
+
+Answer:
+
+Initialize the canvas.
+Display the menu.
+Accept user choice.
+Get shape parameters.
+Draw the selected shape.
+Display or clear the canvas as needed.
